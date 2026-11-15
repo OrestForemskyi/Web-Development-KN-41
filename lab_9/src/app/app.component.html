@@ -1,0 +1,64 @@
+<main class="container">
+    <header class="page-header">
+        <p class="eyebrow">Лабораторна робота №9 · Angular</p>
+        <h1>Акустична варта</h1>
+        <p class="subtitle">Список датчиків міського шуму</p>
+    </header>
+
+    <section class="sensor-form" aria-labelledby="form-title">
+        <h2 id="form-title">Додати датчик</h2>
+        <div class="form-grid">
+            <label>
+                Назва датчика
+                <input type="text" placeholder="Наприклад, Сенсор Парк" [(ngModel)]="newName">
+            </label>
+            <label>
+                Район
+                <input type="text" placeholder="Наприклад, Франківський" [(ngModel)]="newDistrict">
+            </label>
+            <label>
+                Рівень шуму, дБ
+                <input type="number" min="0" placeholder="Наприклад, 54" [(ngModel)]="newNoiseLevel">
+            </label>
+        </div>
+        <button type="button" class="button" (click)="addSensor()">Додати датчик</button>
+    </section>
+
+    <section aria-labelledby="list-title">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Моніторинг у реальному часі</p>
+                <h2 id="list-title">Датчики міського шуму</h2>
+            </div>
+            <span class="counter">{{ sensors.length }} датчик(ів)</span>
+        </div>
+
+        <div class="sensor-list">
+            @for (sensor of sensors; track sensor.id) {
+                <article class="sensor-card" [class.inactive]="sensor.status === 'inactive'">
+                    <div class="card-heading">
+                        <div>
+                            <span class="sensor-id">№{{ sensor.id }}</span>
+                            <h3>{{ sensor.name }}</h3>
+                        </div>
+                        <span class="status" [class.status-inactive]="sensor.status === 'inactive'">
+                            {{ sensor.status }}
+                        </span>
+                    </div>
+                    <p class="district">{{ sensor.district }} район</p>
+                    <p class="noise-level">{{ sensor.noiseLevel }} <span>дБ</span></p>
+                    <div class="actions">
+                        <button type="button" class="button button-secondary" (click)="toggleStatus(sensor.id)">
+                            Змінити статус
+                        </button>
+                        <button type="button" class="button button-danger" (click)="deleteSensor(sensor.id)">
+                            Видалити
+                        </button>
+                    </div>
+                </article>
+            } @empty {
+                <p class="empty-state">Датчиків поки немає.</p>
+            }
+        </div>
+    </section>
+</main>
