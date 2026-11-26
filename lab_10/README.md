@@ -89,8 +89,8 @@ npm start
 
 Скріншоти вище підтверджують локальну роботу API. Адреса `localhost` доступна лише на комп'ютері, де запущений сервер, тому для публічного доступу потрібно розгорнути його на Render.
 
-**Публічна адреса Render:** додати після створення Web Service.
-
+**Публічна адреса Render:** https://web-development-kn-41.onrender.com/api/sensors.
+![GET Render](./assets/images/image.png)
 
 
 ## Контрольні запитання
