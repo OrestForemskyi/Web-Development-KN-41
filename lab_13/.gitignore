@@ -5,4 +5,5 @@
 **/.env.*
 !**/.env.example
 .DS_Store
+**/ATLAS_RENDER_GUIDE.md
 **/FINAL_STEPS.md

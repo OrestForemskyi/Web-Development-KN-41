@@ -3,128 +3,366 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Навчальні роботи з вебпрограмування студента групи КН-41 Форемського Ореста.">
     <title>Вебпрограмування | Лабораторні роботи</title>
     <style>
+        :root {
+            color-scheme: light;
+            --green-900: #173d2b;
+            --green-800: #20583b;
+            --green-700: #287348;
+            --green-100: #eaf4ed;
+            --green-050: #f5faf6;
+            --text: #26352c;
+            --muted: #647269;
+            --border: #dce8df;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            background: var(--green-050);
+            color: var(--text);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f8fb;
-            color: #10213b;
         }
+
         header {
-            background-color: #20934b;
+            padding: 56px 24px;
+            background: var(--green-900);
             color: white;
-            padding: 40px 20px;
-            text-align: center;
         }
-        header h1 {
-            margin: 0 0 10px;
-        }
-        header p {
-            margin: 0;
-            opacity: 0.9;
-        }
-        main {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
-        ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        li {
-            margin-bottom: 15px;
-        }
-        a {
-            display: block;
-            padding: 16px 20px;
-            background-color: #ffffff;
-            border: 1px solid #dce6ed;
-            border-radius: 6px;
-            color: #10213b;
-            text-decoration: none;
-            font-weight: bold;
-            transition: all 0.2s ease;
-        }
-        a:hover {
-            background-color: #f2faf4;
-            border-color: #20934b;
-            color: #20934b;
-            transform: translateX(5px);
-        }
+
+        .header-content,
+        main,
         footer {
-            text-align: center;
+            width: min(100% - 40px, 920px);
+            margin-inline: auto;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #b8d9c2;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 720px;
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.15;
+        }
+
+        header p:last-child {
+            margin: 16px 0 0;
+            color: #e1eee4;
+        }
+
+        main {
+            padding-block: 40px 56px;
+        }
+
+        .section-heading {
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            margin: 0;
+            color: var(--green-900);
+            font-size: 1.7rem;
+        }
+
+        .section-heading p {
+            margin: 6px 0 0;
+            color: var(--muted);
+        }
+
+        .labs-list {
+            display: grid;
+            gap: 14px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .lab-card {
+            display: grid;
+            grid-template-columns: 56px minmax(0, 1fr);
+            gap: 18px;
             padding: 20px;
-            color: #68788a;
-            font-size: 0.9em;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+        }
+
+        .lab-number {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--green-100);
+            color: var(--green-800);
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        .lab-content h3 {
+            margin: 0;
+            color: var(--green-900);
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        .lab-content p {
+            margin: 5px 0 0;
+            color: var(--muted);
+        }
+
+        .resources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            margin-top: 14px;
+        }
+
+        a {
+            color: var(--green-700);
+            font-weight: 650;
+            text-underline-offset: 3px;
+        }
+
+        a:hover {
+            color: var(--green-900);
+        }
+
+        a:focus-visible {
+            border-radius: 3px;
+            outline: 3px solid #8abe9a;
+            outline-offset: 3px;
+        }
+
+        footer {
+            padding-block: 20px 28px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 520px) {
+            header {
+                padding-block: 40px;
+            }
+
+            .lab-card {
+                grid-template-columns: 42px minmax(0, 1fr);
+                gap: 12px;
+                padding: 16px;
+            }
+
+            .lab-number {
+                width: 40px;
+                height: 40px;
+                font-size: 0.8rem;
+            }
         }
     </style>
 </head>
 <body>
     <header>
-        <h1>Лабораторні роботи з вебпрограмування</h1>
-        <p>Репозиторій студента групи КН-41 Форемського Ореста</p>
+        <div class="header-content">
+            <p class="eyebrow">Портфоліо навчальних робіт</p>
+            <h1>Лабораторні роботи з вебпрограмування</h1>
+            <p>Форемський Орест · група КН-41</p>
+        </div>
     </header>
 
     <main>
-        <h2>Мої роботи</h2>
-        <ul>
-            <li>
-                <a href="lab_1/my-best-cities/index.html">Лабораторна робота №1: Мої найкращі міста (Статичний блог)</a>
-            </li>
-            <li>
-                <a href="lab_2/index.html">Лабораторна робота №2: Акустична варта (Базова верстка)</a>
-            </li>
-            <li>
-                <a href="lab_3/index.html">Лабораторна робота №3: Акустична варта (Адаптивність, SCSS, Grid, Flexbox)</a>
-            </li>
-            <li>
-                <a href="lab_4/index.html">Лабораторна робота №4: Акустична варта (JavaScript, Console API, Цикли, Функції)</a>
-            </li>
-            <li>
-                <a href="lab_5/index.html">Лабораторна робота №5: Акустична варта (ООП, Класи, Модулі ES6)</a>
-            </li>
-            <li>
-                <a href="lab_6/index.html">Лабораторна робота №6: Акустична варта (Відображення та фільтрація в DOM)</a>
-            </li>
-            <li>
-                <a href="lab_7/index.html">Лабораторна робота №7: Акустична варта (Обробка форм, валідація даних та LocalStorage)</a>
-            </li>
-            <li>
-                <a href="lab_8/index.html">Лабораторна робота №8: Акустична варта (TypeScript, Fetch API та робота з REST API)</a>
-            </li>
-            <li>
-                <a href="lab_9/dist/acoustic-watch/browser/index.html">Лабораторна робота №9: Акустична варта (Standalone Angular, форма та керування списком датчиків)</a>
-            </li>
-            <li>
-                <a href="https://github.com/OrestForemskyi/Web-Development-KN-41/tree/main/lab_10">Лабораторна робота №10: Акустична варта (Node.js, Express і REST API)</a>
-                <a href="https://web-development-kn-41.onrender.com/api/sensors">API на Render, він зараз перекине на готову 13 лабу, тому що в лабораторній 11 написано можна перевикористати</a>
-            </li>
-            <li>
-                <a href="https://github.com/OrestForemskyi/Web-Development-KN-41/tree/main/lab_11">Лабораторна робота №11: Акустична варта (REST API: CRUD, фільтрація та статистика)</a>
-                <a href="https://web-development-kn-41.onrender.com/api/sensors">API на Render, він зараз перекине на готову 13 лабу</a>
-            </li>
-            <li>
-                <a href="https://github.com/OrestForemskyi/Web-Development-KN-41/tree/main/lab_12">Лабораторна робота №12: Акустична варта (MongoDB, CRUD, пошук та агрегації)</a>
-                <a href="https://web-development-kn-41.onrender.com/api/sensors">API на Render</a>
-            </li>
-            <li>
-                <a href="https://github.com/OrestForemskyi/Web-Development-KN-41/tree/main/lab_13">Лабораторна робота №13: Акустична варта (Angular, Express і MongoDB)</a>
-                <a href="https://web-development-kn-41.onrender.com/api/sensors">API на Render</a>
-                <a href="https://angular13lab.onrender.com/sensors">Посилання на Angular додаток</a>
-            </li>
-        </ul>
+        <section aria-labelledby="labs-title">
+            <div class="section-heading">
+                <h2 id="labs-title">Мої роботи</h2>
+                <p>Перелік лабораторних робіт і пов’язаних ресурсів.</p>
+            </div>
+
+            <ol class="labs-list">
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">01</span>
+                        <div class="lab-content">
+                            <h3>Мої найкращі міста</h3>
+                            <p>Статичний блог</p>
+                            <div class="resources">
+                                <a href="lab_1/my-best-cities/index.html">Відкрити роботу</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">02</span>
+                        <div class="lab-content">
+                            <h3>Акустична варта</h3>
+                            <p>Базова верстка</p>
+                            <div class="resources">
+                                <a href="lab_2/index.html">Відкрити роботу</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">03</span>
+                        <div class="lab-content">
+                            <h3>Акустична варта</h3>
+                            <p>Адаптивність, SCSS, Grid і Flexbox</p>
+                            <div class="resources">
+                                <a href="lab_3/index.html">Відкрити роботу</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">04</span>
+                        <div class="lab-content">
+                            <h3>Акустична варта</h3>
+                            <p>JavaScript, Console API, цикли та функції</p>
+                            <div class="resources">
+                                <a href="lab_4/index.html">Відкрити роботу</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">05</span>
+                        <div class="lab-content">
+                            <h3>Акустична варта</h3>
+                            <p>ООП, класи та модулі ES6</p>
+                            <div class="resources">
+                                <a href="lab_5/index.html">Відкрити роботу</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">06</span>
+                        <div class="lab-content">
+                            <h3>Акустична варта</h3>
+                            <p>Відображення та фільтрація в DOM</p>
+                            <div class="resources">
+                                <a href="lab_6/index.html">Відкрити роботу</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">07</span>
+                        <div class="lab-content">
+                            <h3>Акустична варта</h3>
+                            <p>Обробка форм, валідація даних і LocalStorage</p>
+                            <div class="resources">
+                                <a href="lab_7/index.html">Відкрити роботу</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">08</span>
+                        <div class="lab-content">
+                            <h3>Акустична варта</h3>
+                            <p>TypeScript, Fetch API та робота з REST API</p>
+                            <div class="resources">
+                                <a href="lab_8/index.html">Відкрити роботу</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">09</span>
+                        <div class="lab-content">
+                            <h3>Акустична варта</h3>
+                            <p>Standalone Angular, форма та керування списком датчиків</p>
+                            <div class="resources">
+                                <a href="lab_9/dist/acoustic-watch/browser/index.html">Відкрити роботу</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">10</span>
+                        <div class="lab-content">
+                            <h3>Акустична варта</h3>
+                            <p>Node.js, Express і REST API</p>
+                            <div class="resources">
+                                <a href="https://github.com/OrestForemskyi/Web-Development-KN-41/tree/main/lab_10">Код лабораторної роботи</a>
+                                <a href="https://web-development-kn-41.onrender.com/api/sensors">API на Render (версія лабораторної 13)</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">11</span>
+                        <div class="lab-content">
+                            <h3>Акустична варта</h3>
+                            <p>REST API: CRUD, фільтрація та статистика</p>
+                            <div class="resources">
+                                <a href="https://github.com/OrestForemskyi/Web-Development-KN-41/tree/main/lab_11">Код лабораторної роботи</a>
+                                <a href="https://web-development-kn-41.onrender.com/api/sensors">API на Render (версія лабораторної 13)</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">12</span>
+                        <div class="lab-content">
+                            <h3>Акустична варта</h3>
+                            <p>MongoDB, CRUD, пошук та агрегації</p>
+                            <div class="resources">
+                                <a href="https://github.com/OrestForemskyi/Web-Development-KN-41/tree/main/lab_12">Код лабораторної роботи</a>
+                                <a href="https://web-development-kn-41.onrender.com/api/sensors">API на Render</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="lab-card">
+                        <span class="lab-number" aria-hidden="true">13</span>
+                        <div class="lab-content">
+                            <h3>Акустична варта</h3>
+                            <p>Angular, Express і MongoDB</p>
+                            <div class="resources">
+                                <a href="https://github.com/OrestForemskyi/Web-Development-KN-41/tree/main/lab_13">Код лабораторної роботи</a>
+                                <a href="https://web-development-kn-41.onrender.com/api/sensors">API на Render</a>
+                                <a href="https://angular13lab.onrender.com/sensors">Відкрити Angular-додаток</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+            </ol>
+        </section>
     </main>
 
     <footer>
-        <p>© 2026 Форемський Орест | Група КН-41</p>
+        <p>© 2026 Форемський Орест · група КН-41</p>
     </footer>
 </body>
 </html>
