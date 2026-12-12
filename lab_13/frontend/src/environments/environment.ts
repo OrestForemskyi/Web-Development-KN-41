@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
   // Замініть на фактичний HTTPS URL свого Web Service на Render.
-  apiUrl: 'https://YOUR-API.onrender.com/api/sensors'
+  apiUrl: 'https://web-development-kn-41.onrender.com'
 };
