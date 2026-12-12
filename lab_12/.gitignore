@@ -1,0 +1,5 @@
+node_modules/
+.env
+.env.*
+!.env.example
+ATLAS_RENDER_GUIDE.md
